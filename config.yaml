@@ -1,0 +1,125 @@
+# Configuração do agente de busca e adaptação de currículos
+
+# Filtro: a vaga precisa ter UM termo de "nivel" E UM de "palavras_chave"
+# no TÍTULO. Acentos e maiúsculas são ignorados; menções genéricas na descrição
+# (ex.: "AI" em vaga de marketing) não bastam.
+cargos_alvo:
+  - Estágio em Desenvolvimento de Software
+  - Estágio em Engenharia de Software
+  - Estágio em Engenharia de IA
+  - Estágio em Inteligência Artificial
+  - Estágio em Ciência de Dados
+  - Estágio em Engenharia de Dados
+  - Estágio em DevOps
+  - Estágio em SRE
+  - Estágio em Infraestrutura
+  - Software Engineer Intern
+  - AI Engineer Intern
+  - Data Engineer Intern
+  - DevOps Intern
+  - Site Reliability Engineering Intern
+
+palavras_chave:
+  # Desenvolvimento de software
+  - software
+  - desenvolvedor
+  - developer
+  - engenharia de software
+  - full stack
+  - backend
+  - frontend
+  - back-end
+  - front-end
+  # Engenharia de IA
+  - ai
+  - ia
+  - machine learning
+  - deep learning
+  - inteligencia artificial
+  - artificial intelligence
+  - genai
+  - generative ai
+  - llm
+  - ml
+  # Dados
+  - dados
+  - data
+  - analytics
+  - big data
+  - data engineer
+  - data scientist
+  - data analyst
+  # DevOps / infra
+  - devops
+  - sre
+  - site reliability
+  - platform
+  - infrastructure
+  - infraestrutura
+  - linux
+  - docker
+  - kubernetes
+  - terraform
+  - aws
+  - gcp
+  - azure
+  - ci/cd
+  - cicd
+  - observability
+  - monitoring
+
+# Apenas estágio: qualquer um destes termos precisa aparecer no título da vaga.
+nivel:
+  - estagio
+  - estagiario
+  - intern
+  - internship
+  - trainee
+
+idiomas:
+  - pt
+  - en
+
+# Nota mínima (0-10) para adaptar o currículo para a vaga
+nota_minima: 7.0
+
+# Limite máximo de chamadas ao LLM por execução (controle de custo)
+max_chamadas_llm_por_execucao: 30
+
+# Intervalo mínimo entre chamadas HTTP às fontes (segundos)
+intervalo_minimo_entre_chamadas_segundos: 2
+
+# Boards públicos do Greenhouse. Token = último trecho de boards.greenhouse.io/{token}
+# Verificados via API pública em 2026-12-18 com vagas de estágio nas áreas alvo.
+# Cada board gera uma requisição HTTP e respeita intervalo_minimo_entre_chamadas_segundos.
+boards_greenhouse:
+  - name: "Haize Labs"
+    token: "haizelabs"
+  - name: "Prophet"
+    token: "prophet"
+  - name: "Coinbase"
+    token: "coinbase"
+  - name: "Databricks"
+    token: "databricks"
+  - name: "Planet Labs"
+    token: "planetlabs"
+  - name: "Optiver"
+    token: "optiverus"
+  - name: "Waymo"
+    token: "waymo"
+
+# Boards públicos do Lever. Company = trecho após jobs.lever.co/{company}
+# Verificados via API pública em 2026-12-18 com vagas de estágio nas áreas alvo.
+boards_lever:
+  - name: "EP Wealth Advisors"
+    company: "epwealth"
+  - name: "Palantir"
+    company: "palantir"
+  - name: "Firework"
+    company: "fireworkhq"
+  - name: "FieldAI"
+    company: "field-ai"
+  - name: "GeoComply"
+    company: "geocomply-2"
+  - name: "Woven by Toyota"
+    company: "woven-by-toyota"

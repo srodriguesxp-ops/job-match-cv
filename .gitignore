@@ -1,0 +1,33 @@
+# Ambiente virtual e segredos
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Saídas geradas (mantém a pasta)
+output/*
+!output/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Dados pessoais/locais (use os arquivos .example)
+data/curriculo_base.md
+data/vagas_vistas.json
+
+# Arquivos temporários locais
+_tmp_*
